@@ -1,0 +1,64 @@
+package org.ies.tierno.objects.building.model;
+
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+import java.util.Arrays;
+
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+public class Building {
+    private String address;
+    private String city;
+    private Apartment[] apartments;
+
+    public Apartment findApartment(int floor, String door) {
+        if (apartments == null) return null;
+        for (var apartment : apartments) {
+            if (apartment.getFloor() == floor && apartment.getDoor().equals(door)) {
+                return apartment;
+            }
+        }
+        return null;
+    }
+
+    public Integer countApartmentOwners(int floor, String door) {
+        var apartment = findApartment(floor, door);
+        if (apartment != null && apartment.getOwners() != null) {
+            return apartment.getOwners().length;
+        } else {
+            return null;
+        }
+    }
+
+    public void showFloorApartments(int floor) {
+        if (apartments == null) return;
+        for (var apartment : apartments) {
+            if (apartment.getFloor() == floor) {
+                apartment.showInfo();
+                System.out.println();
+            }
+        }
+    }
+
+    public Owner[] getApartmentOwners(int floor, String door) {
+        var apartment = findApartment(floor, door);
+        if (apartment != null) {
+            return apartment.getOwners();
+        } else {
+            return null;
+        }
+    }
+
+    public void showInfo() {
+        System.out.println("Edificio " + address + ", " + city);
+        if (apartments != null) {
+            for (var apartment : apartments) {
+                apartment.showInfo();
+                System.out.println();
+            }
+        }
+    }
+}
